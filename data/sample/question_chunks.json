@@ -1,0 +1,16 @@
+[
+  {
+    "chunk_id": "q_math_001",
+    "content": "求极限 lim(x→0) (sin x)/x 的经典解法：利用等价无穷小或洛必达法则，答案为1。",
+    "doc_type": "question",
+    "exam_year": 2025,
+    "source_url": "internal_question_bank"
+  },
+  {
+    "chunk_id": "q_eng_001",
+    "content": "考研英语阅读主旨题技巧：先读题干，定位段落首尾句，排除绝对化选项。",
+    "doc_type": "question",
+    "exam_year": 2025,
+    "source_url": "internal_question_bank"
+  }
+]

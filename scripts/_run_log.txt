@@ -1,0 +1,8 @@
+code=1
+stdout=
+stderr=Traceback (most recent call last):
+  File "C:\Users\Redmi\Desktop\agent_project_MVP\scripts\export_resume_pdf.py", line 139, in <module>
+    build_pdf()
+  File "C:\Users\Redmi\Desktop\agent_project_MVP\scripts\export_resume_pdf.py", line 71, in build_pdf
+    from fpdf import FPDF
+ModuleNotFoundError: No module named 'fpdf'

@@ -1,0 +1,77 @@
+orchestrator:
+  max_parallel_agents: 2
+  merge_strategy: section_by_intent
+  transport: subgraph
+
+agents:
+  IntentRouterAgent:
+    enabled: true
+    model: qwen-plus
+    temperature: 0.1
+  PolicyAgent:
+    enabled: true
+    max_react_turns: 3
+    tools: [memory_search, score_line_sql]
+    model: qwen-plus
+    temperature: 0.3
+  HandoffAgent:
+    enabled: true
+    tools: [handoff_human, create_ticket]
+    max_react_turns: 1
+  SchoolAgent:
+    enabled: true
+    max_react_turns: 5
+    tools: [memory_search, score_line_sql, calc_score_diff, school_graph_query]
+    model: qwen-plus
+  PlanAgent:
+    enabled: true
+    max_react_turns: 3
+    tools: [plan_calendar_generate, plan_calendar_adjust, memory_search]
+    model: qwen-plus
+  SocraticAgent:
+    enabled: true
+    max_react_turns: 4
+    tools: [memory_search, socratic_tutor]
+    model: qwen-plus
+  EmotionAgent:
+    enabled: true
+    max_react_turns: 2
+    tools: [handoff_human]
+    model: qwen-plus
+
+memory_service:
+  faq_bm25_threshold: 0.85
+  faq_semantic_threshold: 0.90
+  rag_min_score: 0.35
+  crag_high: 0.55
+  crag_medium: 0.35
+  milvus_top_k: 20
+  rerank_top_k: 5
+  hybrid_dense_weight: 0.7
+  hybrid_sparse_weight: 0.3
+  context_max_tokens: 4096
+  session_max_turns: 16
+  faq_only: false
+
+guardrail:
+  require_citation_policy: true
+  block_terms: [包过, 保证上岸, 100%押中, 代考, 泄题, 代考]
+
+a2a:
+  timeout_ms: 30000
+  base_url_memory: http://127.0.0.1:5020
+  base_url_policy: http://127.0.0.1:5010
+  base_url_handoff: http://127.0.0.1:5011
+  base_url_school: http://127.0.0.1:5012
+  base_url_plan: http://127.0.0.1:5013
+  base_url_socratic: http://127.0.0.1:5014
+  base_url_emotion: http://127.0.0.1:5015
+
+mcp:
+  tool_timeout_sec: 3
+
+ports:
+  school_agent: 5012
+  plan_agent: 5013
+  socratic_agent: 5014
+  emotion_agent: 5015

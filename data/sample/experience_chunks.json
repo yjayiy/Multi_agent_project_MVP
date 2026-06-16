@@ -1,0 +1,16 @@
+[
+  {
+    "chunk_id": "exp_adj_001",
+    "content": "调剂经验：系统开放后尽快填报，注意三个平行志愿的梯度，留一个保底。",
+    "doc_type": "experience",
+    "exam_year": 2024,
+    "source_url": "community"
+  },
+  {
+    "chunk_id": "exp_retake_001",
+    "content": "二战经验：复盘一战各科失分点，调整时间分配，政治可适度提前。",
+    "doc_type": "experience",
+    "exam_year": 2024,
+    "source_url": "community"
+  }
+]

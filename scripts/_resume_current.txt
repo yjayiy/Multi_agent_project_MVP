@@ -1,0 +1,135 @@
+个人简历
+细心从每一个细节开始
+Personal resume
+姓　　名
+杨嘉毅
+年　　龄
+26 岁
+性　　别
+男
+工作年限
+4 年经验
+电　　话
+18018570920
+邮　　箱
+18018570920@163.com
+政治面貌
+群众
+求职意向
+ai agent算法工程师
+期望城市
+深圳
+期望薪资
+15-20k /月
+到岗时间
+面议
+2018-09 ～ 2022-06
+外事学院
+数据科学与大数据技术 (本科)
+2022-07 ～ 2023-08
+nlp算法工程师
+工作内容：负责两个文本分类项目全流程（数据清洗→基线对比→预训练模型微调→FastAPI 部署）。完成论文摘要学科分类
+与中文语义病句识别模型，为后续 RAG 意图分流与 Agent Guardrail 内容审核打下基础。
+2023-09 ～ 至今
+ai agent 算法工程师
+工作内容：主导考研教培 ToB 智能客服 KaoyanEduRAG 与 KaoyanAgent 多 Agent 工业级落地。设计
+Redis+BM25+MySQL 高频五步匹配，BM25≥0.85 直达目标命中率≥65%；RAG 链路 BERT 93.64% 意图分流 + Milvus
+BGE-M3 混合检索 + CRAG 校正；后期升级 Supervisor + 6 领域 Sub-Agent（LangGraph + MCP ToolGateway + ReAct），
+实现 Gateway 控制面与 Function Calling 工具链路。
+1. Multi-Agent 开发： LangGraph 编排、MCP/A2A 工具链、ReAct/CoT 任务分解、Guardrail 内容安全
+2. RAG 系统： 高频缓存 + 向量检索双轨、Query 理解、RAGAS 评测、灰度发布
+3. NLP 建模： BERT/SciBERT 微调、文本分类、意图识别、语义审核
+4. 工程交付： FastAPI 服务化、Milvus 向量库、Docker 部署、全链路 trace 审计
+5. 业务导向： 熟悉考研教培 ToB 场景，有咨询自动化、政策可溯源、降本增效项目经验
+2026-01 ～ 至今
+KaoyanAgent Agent 智能助手（Multi-Agent）
+项目概述：在 KaoyanEduRAG 单体架构之上，按《智能考研 Agent 工业级落地方案》建设 Supervisor 编排 + 领域 Sub-
+Agent 协同系统。Orchestrator 为唯一入口，各 Agent 经共享 MemoryService 取事实、MCP ToolGateway 调工具，采用
+ReAct 循环（Think→Act→Observe）完成政策、择校、规划、引导式教学、情绪与转人工等场景。
+技术栈：Python、LangGraph、LangChain、FastAPI、WebSocket、Qwen2.5-7B、MCP、A2A HTTP、Redis、MySQL、
+Milvus、Docker Compose
+主要职责：
+①Supervisor 编排与意图路由：设计 KaoyanOrchestrator 主图，IntentRouter 关键词 tier 分层路由至 Policy / Handoff /
+School / Plan / Socratic / Emotion 六类 Agent；merge + Guardrail 统一出口，Orchestrator 不直接生成政策数字。
+②MemoryService 与 ReAct 规划：封装 memory_fetch 五步法（Query 改写→BGE-M3→Milvus Top-20→Rerank Top-
+5→memory_context）；领域 Agent 禁止直连向量库；子图内 ReAct + CoT 内部推理，支持 Checkpointer 会话状态持久化。
+③MCP ToolGateway 与 Function Calling：按 Agent 白名单注册 memory_search、score_line_sql、handoff_human 等工
+具；实现工具鉴权、超时与审计；支持 A2A HTTP 拆分 6 Agent 独立进程部署。
+④Gateway 控制面：实现 Turn 漏斗（ingest→classify→preflight→route→assemble）、sessionKey 串行锁、异步 runId +
+WebSocket 协议；Channel 插件化支持 HTTP / Webhook 多通道入站。
+⑤质量闭环：全链路 trace_id + delegate_path 可观测；红线场景评估集与 MySQL 审计表；危机词一票 Handoff 拒绝自动承
+诺。
+项目成果：
+①完成可运行 MVP，支持同步 chat 与异步 run/wait 两种调用；6 领域场景按 Agent 自动分流。
+②架构落地符合感知—决策—行动—环境闭环，输出《智能考研 Agent 工业级落地方案》v8.0 支撑团队评审与 IM 渠道接
+入。
+③政策类问答数字必经 memory_fetch / SQL 工具回填，避免模型猜测；复用病句识别能力构建 Guardrail 内容安全过滤链
+路。
+基本信息
+教育背景
+工作经验
+技能特长
+项目经历
+
+2025-04 ～ 2026-01
+考研智能客服系统（ RAG 系统）
+项目概述：面向教培机构约 1 万名在读学员，按《考研智能客服系统设计方案》v10.0 构建 EduRAG 双路径智能客服。
+Redis+BM25+MySQL 承接 65% 以上高频咨询；长尾经 BERT 意图分流、Qwen Query 优化、Milvus+Neo4j 多源检索后由
+Qwen2.5 增强生成。
+技术栈：Redis、BM25、MySQL、Milvus、Neo4j、BERT、BGE-M3、Qwen2.5-7B、FastAPI、RAGAS、LangChain、
+Python
+主要职责：
+①系统架构：设计“高频问答 + RAG + 系统评估”三大模块；BM25≥0.85 高置信直达（P95≤120ms）与 Milvus 长尾 RAG
+（P95≤2.8s）双轨。
+②高频问答：构建问题库（Sentence-BERT+HDBSCAN 聚类→双人审核）；实现 Redis 精确命中 + 归一化 + BM25 同义映射
+三级匹配。
+③意图与 Query 优化：BERT 通识/服务分流（93.64%）；Qwen2.5 判定简单/假设/子查询/回溯四类型；HyDE、子查询分
+解、Text-to-SQL / Text-to-Cypher 逻辑路由。
+④多源检索与生成：Milvus BGE-M3 稠密稀疏混合检索 + RRF 融合；CRAG 分档拒答；政策类可溯源 Prompt 组装与内容安
+全过滤。
+⑤系统评估：RAGAS 双轨监控（Context Precision≥0.82、Faithfulness≥0.90）；红线 200 题发布门禁；5%→30%→全量灰
+度 SOP。
+项目成果：
+①业务 KPI：高频命中率≥65%；首问解决率≥78%；政策类幻觉率≤0.5%；BM25 匹配准确率≥92%。
+②性能与成本：智能路由节约约 30% 向量库与 LLM Token 消耗；支持峰值 800 QPS 与 HyDE 降级策略。
+③方案交付：输出方案 v10.0 及高频/RAG/评估三模块专册，支撑 W1-W12 分期上线。
+2023-01 ～ 2023-08
+中文语义病句识别系统（内容审核类）
+项目概述：面向 UGC 内容审核场景，构建中文语义病句自动识别系统，用于评论、帖子与客服话术的语义异常检测与过
+滤。采用“规则引擎优先 + BERT 语义判定”混合架构，在保证高置信样本精确拦截的同时提升长尾语义病句的泛化能力。
+技术栈：PyTorch、Transformers、bert-base-chinese、FastAPI、Python、Pandas
+主要职责：
+①数据构建：整理 CGED 与自建语料病句语料，标注“正常/语法错误/语义矛盾/逻辑缺陷”四类；应用同义替换、句式扭曲等
+增强，有效样本扩增 32%。
+②模型训练：基于 HuggingFace Trainer 微调 bert-base-chinese；采用加权 F1 Loss 与对抗训练提升不平衡样本鲁棒性；学
+习率 2e-5、5 epoch 收敛。
+③混合判定策略：规则引擎处理双重否定、成分缺失等明确模式（毫秒级）；模糊语义病句由 BERT 二次判定，保证内容审核
+可控性。
+④API 交付：FastAPI 构建批量/单条文本审核 RESTful 接口，P95 延迟 <80ms，支持异步回调与审核日志落库。
+项目成果：
+①测试集 Macro-F1 达 92.6%，较 FastText 基线（86.8%）提升 5.8 个百分点；高置信样本 Precision 达 96.1%。
+②线上话术审核自动化率提升约 40%，为后续 KaoyanEduRAG Guardrail 与 Agent 内容安全模块提供可复用分类器。
+③形成“分类模型 + 规则引擎”可复用模式，后续用于 RAG 服务类 Query 分流与红线过滤。
+2022-07 ～ 2022-12
+论文摘要学科文本分类系统（学术类）
+项目概述：面向学术文献管理场景，构建英文摘要学科自动分类系统，用于文献检索、推荐与研究方向标注（WoS 7 大类体
+系）。采用“规则引擎优先 + SciBERT 语义判定”混合架构，在保证高置信样本精确归类的同时提升跨学科、长尾摘要的泛化能
+力。
+技术栈：PyTorch、Transformers、SciBERT、BERT、FastAPI、Python、Scikit-learn
+主要职责：
+①数据构建：采集 WoS / arXiv 摘要约 1.2 万条，清洗、去重与长度截断；按 7 大类标注学科标签；构建学科关键词与高频
+术语词典；8:1:1 划分训练/验证/测试集，处理学科长尾分布不平衡。
+②模型训练：基于 HuggingFace Trainer 微调 SciBERT；对比 BERT-Base、TextCNN 基线；采用加权 F1 Loss 与对抗训练
+提升不平衡样本鲁棒性；学习率 2e-5、5 epoch 收敛。
+③混合判定策略：规则引擎处理学科关键词命中、高频术语匹配等明确模式（毫秒级）；跨学科与模糊摘要由 SciBERT 二次
+判定，输出 Top-3 学科概率，保证分类可控性。
+④API 交付：FastAPI 构建批量/单条摘要分类 RESTful 接口，P95 延迟 <120ms，支持异步回调与标注日志落库。
+项目成果：
+①测试集 Macro-F1 达 91.4%，较 TextCNN 基线（83.2%）提升 8.2 个百分点；高置信样本 Precision 达 95.3%。
+②摘要自动标注自动化率提升约 45%，支持日均 5000+ 条摘要入库；规则层拦截约 38% 明确样本，降低 SciBERT 推理压
+力。
+③形成“分类模型 + 规则引擎”可复用模式，与病句识别项目同构，后续用于 EduRAG 意图分流与知识库标签路由。
+具备从传统 NLP（文本分类、内容审核）到大模型应用（RAG、Multi-Agent）的完整技术演进经验，熟悉 PyTorch 微调与
+Python/FastAPI 工程化交付。擅长将业务需求拆解为可执行技术方案，在准确率、延迟与成本之间做权衡；学习能力强，关
+注 Agent 编排、Tool Calling 与 RAG 检索优化等方向，期望在 AI 应用工程岗位持续深耕。
+自我评价

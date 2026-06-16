@@ -1,0 +1,19 @@
+code=0
+Collecting fpdf2
+  Downloading fpdf2-2.8.7-py3-none-any.whl.metadata (81 kB)
+Collecting defusedxml (from fpdf2)
+  Downloading defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+Requirement already satisfied: Pillow!=9.2.*,>=8.3.2 in d:\python\lib\site-packages (from fpdf2) (12.2.0)
+Collecting fonttools>=4.34.0 (from fpdf2)
+  Downloading fonttools-4.63.0-cp312-cp312-win_amd64.whl.metadata (121 kB)
+Downloading fpdf2-2.8.7-py3-none-any.whl (327 kB)
+Downloading fonttools-4.63.0-cp312-cp312-win_amd64.whl (2.3 MB)
+   ---------------------------------------- 2.3/2.3 MB 1.8 MB/s eta 0:00:00
+
+Downloading defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+Installing collected packages: fonttools, defusedxml, fpdf2
+Successfully installed defusedxml-0.7.1 fonttools-4.63.0 fpdf2-2.8.7
+
+
+[notice] A new release of pip is available: 24.3.1 -> 26.1.2
+[notice] To update, run: python.exe -m pip install --upgrade pip

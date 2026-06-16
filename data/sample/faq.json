@@ -1,0 +1,20 @@
+[
+  {
+    "faq_id": "faq_demo_001",
+    "q": "研招网在哪里",
+    "a": "请访问中国研究生招生信息网 https://yz.chsi.com.cn ，以官网最新通知为准。[^faq_demo_001]",
+    "source_url": "https://yz.chsi.com.cn"
+  },
+  {
+    "faq_id": "faq_demo_002",
+    "q": "网上确认照片什么底色",
+    "a": "一般要求蓝底或白底，具体以报考点当年通知为准。[^faq_demo_002]",
+    "source_url": "https://yz.chsi.com.cn"
+  },
+  {
+    "faq_id": "faq_demo_003",
+    "q": "2025网上确认时间",
+    "a": "2025年网上确认示例期为10月28日至11月11日，请以省级招办及报考点官方公告为准。[^cal_2025_confirm]",
+    "source_url": "t_exam_calendar"
+  }
+]

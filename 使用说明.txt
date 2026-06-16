@@ -1,0 +1,71 @@
+KaoyanAgent 满血版 - 快速开始（UTF-8）
+=====================================
+
+对应方案：智能考研Agent工业级落地方案 v8.0
+
+1) 安装依赖
+   python -m venv venv
+   .\venv\Scripts\activate
+   pip install -r requirements.txt
+
+2) 环境变量
+   copy .env.example .env
+   # 填写 DASHSCOPE_API_KEY，设置 DEMO_MODE=false
+
+3) Docker 基础设施
+   docker compose up -d
+
+4) 数据入库
+   python etl\sync_faq_to_mysql.py
+   # .env: MILVUS_ENABLED=true
+   python etl\embed_upsert_milvus.py
+
+5) 启动方式
+
+   【单进程联调 · 推荐】
+   python main.py                    # API :8000
+   streamlit run ui\streamlit_chat.py  # UI :8501
+
+   【满血版拆分服务】
+   python scripts\run_services.py all   # 查看各服务命令
+   python -m memory_service.server      # 5020
+   python -m agents.policy_server       # 5010
+   python -m agents.handoff_server      # 5011
+   python -m agents.school_server       # 5012
+   python -m agents.plan_server         # 5013
+   python -m agents.socratic_server     # 5014
+   python -m agents.emotion_server      # 5015
+   python -m mcp_server.gateway         # 5030
+   # .env: TRANSPORT=a2a_http
+   python main.py
+
+6) 满血版 Agent 清单（均已 enabled）
+   - PolicyAgent      政策/FAQ/分数线
+   - HandoffAgent     转人工/工单
+   - SchoolAgent      冲稳保择校
+   - PlanAgent        复习规划
+   - SocraticAgent    苏格拉底答疑
+   - EmotionAgent     情绪陪伴
+
+7) 配置
+   config/kaoyan_multi_agent.yaml  — Agent/Memory/Guardrail/A2A 配置
+   config/yaml_loader.py           — 运行时加载
+
+8) 评测（12场景 + 5红线）
+   python evaluate\evaluator.py
+
+9) API
+   POST /api/v1/agent/chat
+   POST /feedback
+   GET  /health
+
+10) MCP 工具（5030）
+    memory_search, score_line_sql, handoff_human, create_ticket,
+    calc_score_diff, school_graph_query, plan_calendar_*, socratic_tutor
+
+11) UTF-8 编码维护（所有文本文件统一 UTF-8）
+    python scripts\ensure_utf8.py
+    python scripts\fix_corrupted_utf8.py
+    # IDE 请设置为 UTF-8（见 .editorconfig）
+
+详细架构见 README.md 与方案文档。

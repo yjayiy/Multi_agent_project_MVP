@@ -1,0 +1,51 @@
+2026-01 ～ 至今
+KaoyanAgent Agent 智能助手（Multi-Agent）
+项目背景：考研教培机构面临万级学员 7×24 咨询、政策类问答需可溯源、复杂场景需分领域 Agent 协同等痛点。在
+KaoyanRAG 单体架构之上，构建 Supervisor 编排 + 6 领域 Sub-Agent 协同系统，采用 ReAct 循环与 MCP/A2A 工具链路，
+实现政策、择校、规划、引导式教学、情绪与转人工等场景自动化。
+技术栈：Python、LangGraph、LangChain、FastAPI、WebSocket、Qwen2.5-7B、MCP、A2A HTTP、Redis、MySQL、
+Milvus、Docker Compose
+岗位职责：
+1.构建 Agent 编排与路由层
+•     设计 KaoyanOrchestrator 主图，IntentRouter 关键词 tier 分层路由至 Policy / Handoff / School / Plan / Socratic / Emotion
+六类 Agent；merge + Guardrail 统一出口，Orchestrator 不直接生成政策数字。
+•     子图内 ReAct + CoT 内部推理，支持 Checkpointer 会话状态持久化；实现 Turn 漏斗、sessionKey 串行锁、异步 runId +
+WebSocket 协议。
+2.构建 MemoryService 与工具链路
+•     封装 memory_fetch 五步法（Query 改写→BGE-M3→Milvus Top-20→Rerank Top-5→memory_context）；领域 Agent 禁
+止直连向量库，统一经 MemoryService 取事实。
+•     按 Agent 白名单注册 memory_search、score_line_sql、handoff_human 等 Function Call 工具；实现工具鉴权、超时与审
+计；支持 A2A HTTP 拆分 6 Agent 独立进程部署。
+3.构建 Gateway 控制面与交互层
+•     实现 Turn 漏斗（ingest→classify→preflight→route→assemble）；Channel 插件化支持 HTTP / Webhook 多通道入站。
+•     完成端到端联调，确保结果可溯源、可导出，政策数字必经 memory_fetch / SQL 工具回填。
+4.构建质量闭环与可观测层
+•     全链路 trace_id + delegate_path 可观测；红线场景评估集与 MySQL 审计表持久化。
+•     危机词一票 Handoff 拒绝自动承诺；复用病句识别构建 Guardrail 内容安全过滤链路。
+项目成果：
+项目背景：教培机构约 1 万名在读学员咨询量大、问题重复率高、政策类答案要求可溯源、大模型调用成本高。 构建
+Redis+BM25+MySQL 高频层 + Milvus+Neo4j 长尾 RAG 双路径架构，并建立 RAGAS 评测与灰度发布闭环。
+技术栈：Redis、BM25、MySQL、Milvus、Neo4j、BERT、BGE-M3、Qwen2.5-7B、FastAPI、RAGAS、LangChain、
+Python
+岗位职责：
+1.构建双路径 RAG 架构
+•     设计“高频问答 + RAG + 系统评估”三大模块；BM25≥0.85 直达（P95≤120ms）与 Milvus 长尾 RAG（P95≤2.8s）双轨。
+•     构建问题库（Sentence-BERT+HDBSCAN 聚类→双人审核）；Redis 精确命中 + BM25 同义映射三级匹配。
+2.构建意图分流与 Query 理解链路
+•     BERT 通识/服务分流（93.64%）；Qwen2.5 判定简单/假设/子查询/回溯四类型 Query。
+•     HyDE、子查询分解、Text-to-SQL / Text-to-Cypher 逻辑路由，智能分流降低向量库与 LLM 调用成本。
+3.构建多源检索与生成链路
+•     Milvus BGE-M3 稠密稀疏混合检索 + RRF 融合；CRAG 分档拒答与政策可溯源 Prompt 组装。
+•     内容安全过滤与红线场景拦截，保障政策类回答合规性。
+4.构建评测与运营闭环
+•     RAGAS 双轨监控（Context Precision≥0.82、Faithfulness≥0.90）；红线 200 题发布门禁；5%→30%→全量灰度 SOP。
+项目成果：
+•     高频命中率≥65%，首问解决率≥78%，政策类幻觉率≤0.5%，BM25 匹配准确率≥92%。
+•     智能路由节约约 30% 向量库与 LLM Token 消耗；支持峰值 800 QPS 与 HyDE 降级策略。
+项目经历
+• 【技术指标】完成可运行 MVP，支持同步 chat 与异步 run/wait 双模式；6 领域 Sub-Agent 经 A2A 独立进程部署，IntentRouter 自动分流。
+• 【技术指标】建立 12 场景 + 5 红线评测门禁，全链路 trace_id / delegate_path 可审计；政策类 RAGAS Faithfulness≥0.90，MemoryService
+检索 P95≤2.8s，政策数字 100% 经 memory_fetch / SQL 工具回填。
+• 【业务指标】覆盖政策 / 择校 / 规划 / 引导教学 / 情绪 / 转人工 6 大场景，服务万级学员 7×24 咨询，首问解决率≥78%。
+• 【业务指标】政策类幻觉率≤0.5%，危机词一票 Handoff；核心红线场景拦截率 100%，内容安全链路覆盖高风险话术。
+考研智能客服系统（ RAG 系统）

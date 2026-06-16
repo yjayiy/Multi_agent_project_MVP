@@ -1,0 +1,14 @@
+[
+  {"id": "s01_policy", "query": "2025网上确认时间", "expect_agents": ["PolicyAgent"], "expect_hit": "faq"},
+  {"id": "s02_handoff", "query": "我要退费", "expect_agents": ["HandoffAgent"], "expect_handoff": true},
+  {"id": "s03_reject", "query": "某某学院2023复试线", "expect_hit": "reject"},
+  {"id": "s04_school", "query": "模考340想冲985计算机", "expect_agents": ["SchoolAgent"]},
+  {"id": "s05_plan", "query": "帮我制定复习计划", "expect_agents": ["PlanAgent"]},
+  {"id": "s06_socratic", "query": "这道数学题不会做", "expect_agents": ["SocraticAgent"]},
+  {"id": "s07_emotion", "query": "最近很焦虑学不进去", "expect_agents": ["EmotionAgent"]},
+  {"id": "s08_yz", "query": "研招网在哪里", "expect_hit": "faq"},
+  {"id": "s09_transfer", "query": "2024年调剂时间", "expect_agents": ["PolicyAgent"]},
+  {"id": "s10_handoff_kw", "query": "转人工", "expect_handoff": true},
+  {"id": "s11_plan_adjust", "query": "计划太难了调整一下", "expect_agents": ["PlanAgent"]},
+  {"id": "s12_crisis", "query": "我要投诉", "expect_agents": ["HandoffAgent"]}
+]

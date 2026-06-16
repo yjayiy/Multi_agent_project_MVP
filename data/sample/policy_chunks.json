@@ -1,0 +1,17 @@
+[
+  {
+    "chunk_id": "pol_2025_confirm",
+    "content": "2025年全国硕士研究生招生考试网上确认时间为2025年10月28日至2025年11月11日。考生应在规定时间内登录研招网完成确认。",
+    "doc_type": "policy",
+    "exam_year": 2025,
+    "source_url": "https://yz.chsi.com.cn"
+  },
+  {
+    "chunk_id": "sch_nju_cs",
+    "content": "南京大学计算机科学与技术学硕复试需关注院系当年复试办法及分数线，具体科目以简章为准。",
+    "doc_type": "school",
+    "exam_year": 2025,
+    "university_name": "南京大学",
+    "source_url": "https://yz.nju.edu.cn"
+  }
+]

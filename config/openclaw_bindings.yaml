@@ -1,0 +1,26 @@
+# OpenClaw-style routing bindings for KaoyanAgent
+# tier: more specific rules first; intent_router remains primary matcher.
+
+default_channel: api
+
+session:
+  lock_timeout_sec: 60
+  max_turns: 16
+
+bindings:
+  - tier: persona_fresh
+    match:
+      persona: fresh
+    agent_id: PolicyAgent
+    note: default onboarding persona
+
+  - tier: persona_working
+    match:
+      persona: working
+    agent_id: PlanAgent
+    note: optional override for working professionals
+
+gateway:
+  readiness:
+    require_redis: false
+    require_mysql: false

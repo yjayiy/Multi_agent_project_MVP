@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KaoyanAgent A2A Message",
+  "type": "object",
+  "required": ["trace_id", "from", "to", "task", "payload"],
+  "properties": {
+    "trace_id": { "type": "string" },
+    "from": { "type": "string" },
+    "to": { "type": "string" },
+    "task": { "type": "string" },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "query": { "type": "string" },
+        "session": { "type": "object" },
+        "slots": { "type": "object" },
+        "memory_prefetch": { "type": "boolean" }
+      }
+    },
+    "constraints": { "type": "object" },
+    "status": { "type": "string", "enum": ["ok", "reject", "need_clarify", "handoff"] },
+    "result": { "type": "object" }
+  }
+}

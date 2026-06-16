@@ -1,0 +1,74 @@
+[
+  {
+    "chunk_id": "pol_2023_confirm",
+    "content": "2023年全国硕士研究生招考网上确认时间为2023年10月26日至2023年11月9日。逾期不再补办，考生须登录研招网核对并确认报名信息。",
+    "doc_type": "policy",
+    "exam_year": 2023,
+    "source_url": "https://yz.chsi.com.cn"
+  },
+  {
+    "chunk_id": "pol_2024_confirm",
+    "content": "2024年全国硕士研究生招考网上确认时间为2024年10月26日至2024年11月11日。各省具体安排以省级教育招考机构公告为准。",
+    "doc_type": "policy",
+    "exam_year": 2024,
+    "source_url": "https://yz.chsi.com.cn"
+  },
+  {
+    "chunk_id": "pol_2023_exam_date",
+    "content": "2023年全国硕士研究生招考初试时间为2022年12月24日至12月25日（部分科目12月26日）。",
+    "doc_type": "policy",
+    "exam_year": 2023,
+    "source_url": "https://yz.chsi.com.cn"
+  },
+  {
+    "chunk_id": "pol_2024_exam_date",
+    "content": "2024年全国硕士研究生招考初试时间为2023年12月23日至12月24日（部分科目12月25日）。",
+    "doc_type": "policy",
+    "exam_year": 2024,
+    "source_url": "https://yz.chsi.com.cn"
+  },
+  {
+    "chunk_id": "pol_2023_transfer",
+    "content": "2023年调剂系统开放时间一般为3月中下旬至4月底。考生须登录研招网调剂服务系统填报调剂志愿，每次可填报3个平行调剂志愿。",
+    "doc_type": "policy",
+    "exam_year": 2023,
+    "source_url": "https://yz.chsi.com.cn"
+  },
+  {
+    "chunk_id": "pol_2024_transfer",
+    "content": "2024年调剂服务系统于3月28日开通。调剂规则以当年《全国硕士研究生招考工作管理规定》及招生单位公告为准。",
+    "doc_type": "policy",
+    "exam_year": 2024,
+    "source_url": "https://yz.chsi.com.cn"
+  },
+  {
+    "chunk_id": "sch_nju_cs_2023",
+    "content": "南京大学2023年计算机科学与技术学硕复试采用线下形式，复试内容包括专业课笔试、机试和面试。",
+    "doc_type": "school",
+    "exam_year": 2023,
+    "university_name": "南京大学",
+    "source_url": "https://yz.nju.edu.cn"
+  },
+  {
+    "chunk_id": "sch_nju_cs_2024",
+    "content": "南京大学2024年计算机科学与技术学硕复试总分线及复试名单以研究生院官网公示为准。",
+    "doc_type": "school",
+    "exam_year": 2024,
+    "university_name": "南京大学",
+    "source_url": "https://yz.nju.edu.cn"
+  },
+  {
+    "chunk_id": "pol_2023_photo",
+    "content": "2023年研招网报名照片要求：近期免冠彩色证件照，白底或蓝底，JPG/JPEG格式。",
+    "doc_type": "policy",
+    "exam_year": 2023,
+    "source_url": "https://yz.chsi.com.cn"
+  },
+  {
+    "chunk_id": "pol_2024_photo",
+    "content": "2024年研招网报名照片须为白底证件照，不得佩戴帽子、墨镜，具体要求以研招网网报公告为准。",
+    "doc_type": "policy",
+    "exam_year": 2024,
+    "source_url": "https://yz.chsi.com.cn"
+  }
+]
